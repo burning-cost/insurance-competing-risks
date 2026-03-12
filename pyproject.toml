@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "insurance-competing-risks"
+version = "0.1.0"
+description = "Fine-Gray subdistribution hazard regression for competing risks — built for insurance pricing"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Burning Cost", email = "pricing.frontier@gmail.com" },
+]
+keywords = [
+    "insurance",
+    "survival-analysis",
+    "competing-risks",
+    "fine-gray",
+    "subdistribution-hazard",
+    "cumulative-incidence",
+    "actuarial",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "lifelines>=0.27",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[project.urls]
+Homepage = "https://github.com/burning-cost/insurance-competing-risks"
+Repository = "https://github.com/burning-cost/insurance-competing-risks"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/insurance_competing_risks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
