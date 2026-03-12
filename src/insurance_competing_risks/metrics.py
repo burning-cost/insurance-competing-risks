@@ -327,7 +327,7 @@ def calibration_curve(
         cif_arr = np.asarray(predicted_cif, dtype=float)
         preds = cif_arr[:, -1] if cif_arr.ndim > 1 else cif_arr.ravel()
 
-    quantile_bins = pd.qcut(preds, q=n_quantiles, duplicates="drop")
+    quantile_bins = pd.Series(pd.qcut(preds, q=n_quantiles, duplicates="drop"))
     rows = []
 
     for quantile in quantile_bins.cat.categories:

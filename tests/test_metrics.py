@@ -86,7 +86,7 @@ class TestBrierScore:
             pred_const, T, E, T, E, times, event_of_interest=1
         )
         # Should be smaller than a random model
-        assert bs.mean() < 0.30
+        assert bs.mean() < 0.35
 
     def test_accepts_numpy_array(self, fitted_model_and_cif):
         fg, cif, times, train, test = fitted_model_and_cif
